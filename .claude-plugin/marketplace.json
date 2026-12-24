@@ -1,0 +1,14 @@
+{
+  "name": "nelv-skills",
+  "description": "Outreach skills for Claude by Nelv",
+  "owner": {
+    "name": "Nelv"
+  },
+  "plugins": [
+    {
+      "name": "nelv",
+      "source": "./",
+      "description": "Lead lists from free public data, plus the Nelv connection to check emails, find people and send campaigns."
+    }
+  ]
+}

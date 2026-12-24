@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "nelv": {
+      "type": "http",
+      "url": "https://app.nelv.io/api/v1/mcp"
+    }
+  }
+}
