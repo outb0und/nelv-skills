@@ -4,12 +4,12 @@ Skills used to run outbound workflows using [Nelv](https://nelv.io). They teach 
 
 | Skill | Who it finds | Contact info in the data |
 |---|---|---|
+| `aeo-clients` | Clients for an AEO service: businesses with more Google reviews than the one ChatGPT names | Google Maps and email through Nelv |
 | `truck-insurance-lapses` | Truckers whose insurance was just canceled | name, phone, email, who insured them and when it ended |
 | `contractor-insurance-renewals` | Contractors in Washington and Oregon whose insurance runs out soon | name, phone, insurer, end date, the agency that sold it (Washington) |
 | `new-clinics` | Medical practices that registered last week | name, phone |
 | `restaurant-violations` | New York restaurants waiting for their second inspection | phone |
 | `fda-first-clearance` | Small device companies that just got FDA clearance | company, then Nelv |
-| `chatgpt-left-you-out` | Local businesses ChatGPT doesn't name | Google Maps through Nelv |
 | `google-ads-for-charities` | Charities that could get up to $10,000 a month in free Google ads | name, email through Nelv |
 | `insurance-certificates` | Insurance agencies where somebody types proof of insurance papers all day | name, email through Nelv |
 | `nobody-called-back` | Plumbers and other local businesses, starting with the ones whose Google reviews say nobody called back | Google Maps through Nelv |

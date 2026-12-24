@@ -1,6 +1,6 @@
 {
   "name": "nelv",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Find people who need to buy something this week from free public data, then reach them with Nelv, an all-in-one outreach tool Claude can run.",
   "author": {
     "name": "Nelv",
@@ -12,6 +12,7 @@
     "outreach",
     "cold email",
     "leads",
-    "sales"
+    "sales",
+    "aeo"
   ]
 }
