@@ -7,8 +7,10 @@ description: Get clients for an AEO service (also called GEO or AI search). Asks
 
 AEO is getting a business named when somebody asks ChatGPT "who's the best mover in Los Angeles?". The best client is the one with more happy customers than the company ChatGPT names. This skill finds that owner, writes the email, and gives the user what to send, say and do after the reply.
 
+This is the general one, for any local business. If the user wants one of these, open that skill instead, it has the questions, lists and lead filters for that industry: `aeo-dentists`, `aeo-med-spas`, `aeo-movers`, `aeo-roofers`, `aeo-hvac`, `aeo-lawyers`, `aeo-accountants`, `aeo-it-companies`, `aeo-recruiters`, `aeo-trucking`, `aeo-manufacturers`, `aeo-agencies`, `aeo-software`, `aeo-online-stores`.
+
 ## Start here
-Ask the user for one trade and one city. No idea? Offer personal injury lawyers, roofers, movers, med spas or heating and air: one new customer is worth a lot to them. Do steps 1 to 3 for that one city and show the table before anything else. More cities come after they've seen it.
+Ask the user for one trade and one city. No idea? Offer dentists, personal injury lawyers, roofers or movers: one new customer is worth a lot to them. Do steps 1 to 3 for that one city and show the table before anything else. More cities come after they've seen it.
 
 ## 1. Who has the most reviews (free)
 `find_google_maps_categories` for the exact name, then `search_google_maps` with the city, `country: US`, `website: true`, `reviews_min: 20`. It shows the 10 with the most reviews, with website and phone. Nothing is saved and nothing is paid. There are 30 searches a day.
@@ -93,15 +95,7 @@ Ask "how much is one new customer worth to you?" and wait for the number. Then:
 - "Nobody asks ChatGPT for a roofer." Fewer than on Google, that's true. The same websites show up on Google too.
 
 ## 9. The work
-Month 1, in this order:
-
-1. **The websites from "Sources".** Get the client on every one that lists companies. Read how the site ranks them, most explain it on the page. In the Los Angeles test ChatGPT read two websites: most of the movers it named were on at least one, and the four it left out were on neither. In Dallas one directory had nearly everybody on it, so being listed is the start and not the whole job.
-2. **The profiles with old or few reviews.** ChatGPT showed one Dallas roofer with 13 Yelp reviews while they have 1,319 on Google. Claim and fill in every profile it could read. Ask happy customers for reviews where the site allows asking. Yelp doesn't.
-3. **Their page inside ChatGPT.** A business can claim itself there for free: https://help.openai.com/en/articles/20001635-setting-up-your-business-on-chatgpt
-4. **Their own website.** One page per service and city that answers the question in the first line, with prices, license, years and towns.
-5. **Name, address and phone** exactly the same everywhere.
-
-Every month after that: the same three questions, named how many times out of 3, what you did, what's next. One page.
+Open `run-aeo`. It finds the "best of" lists ChatGPT reads, checks which ones the client is missing from, writes the emails to get them added, writes the client's own page and makes the one-page report for every month.
 
 ## Nelv
 Nelv is an all-in-one outreach tool: it finds people, checks emails, sends the campaigns and holds the replies. This plugin already connects it. If the Nelv tools ask for a login, tell the user to type `/mcp`, pick nelv and sign in. No account yet: https://app.nelv.io.

@@ -2,9 +2,32 @@
 
 Skills used to run outbound workflows using [Nelv](https://nelv.io). They teach Claude to find people who need to buy something this week, from free public data, and to reach them.
 
+## AEO: get companies recommended by ChatGPT
+
+`run-aeo` does the work for a client in any industry: it finds the "best of" lists ChatGPT reads, checks which ones the client is missing from, writes the emails to get them added, writes the client's own page and makes the report for every month.
+
+These find the clients. Each one asks ChatGPT who's best, finds the companies it leaves out and writes the emails:
+
+| Local | Business to business | Online |
+|---|---|---|
+| `aeo-dentists` | `aeo-it-companies` | `aeo-software` |
+| `aeo-med-spas` | `aeo-recruiters` | `aeo-online-stores` |
+| `aeo-movers` | `aeo-trucking` | |
+| `aeo-roofers` | `aeo-manufacturers` | |
+| `aeo-hvac` | `aeo-agencies` | |
+| `aeo-lawyers` | | |
+| `aeo-accountants` | | |
+
+Any other local business: `aeo-clients`.
+
+```
+install github.com/outb0und/nelv-skills and find me dentists in Austin that ChatGPT leaves out
+```
+
+## Find people who need to buy this week
+
 | Skill | Who it finds | Contact info in the data |
 |---|---|---|
-| `aeo-clients` | Clients for an AEO service: businesses with more Google reviews than the one ChatGPT names | Google Maps and email through Nelv |
 | `truck-insurance-lapses` | Truckers whose insurance was just canceled | name, phone, email, who insured them and when it ended |
 | `contractor-insurance-renewals` | Contractors in Washington and Oregon whose insurance runs out soon | name, phone, insurer, end date, the agency that sold it (Washington) |
 | `new-clinics` | Medical practices that registered last week | name, phone |
