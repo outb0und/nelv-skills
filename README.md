@@ -12,7 +12,7 @@ Skills used to run outbound workflows using [Nelv](https://nelv.io). They teach 
 | `chatgpt-left-you-out` | Local businesses ChatGPT doesn't name | Google Maps through Nelv |
 | `google-ads-for-charities` | Charities that could get up to $10,000 a month in free Google ads | name, email through Nelv |
 | `insurance-certificates` | Insurance agencies where somebody types proof of insurance papers all day | name, email through Nelv |
-| `nobody-called-back` | Plumbers and other local businesses with a Google review that says nobody called back | Google Maps through Nelv |
+| `nobody-called-back` | Plumbers and other local businesses, starting with the ones whose Google reviews say nobody called back | Google Maps through Nelv |
 | `old-facebook-ads` | Med spas that pay for Facebook ads and haven't made a new one in months | Google Maps through Nelv |
 | `google-maps-rank` | Roofers who aren't in the top 3 on Google Maps in their city | Google Maps through Nelv |
 | `niche-directory` | Wedding venues, or any local business you want to build a directory for | Google Maps through Nelv |

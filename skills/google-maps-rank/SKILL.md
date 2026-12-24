@@ -11,7 +11,7 @@ Most people call one of the first businesses Google Maps shows them. A roofer in
 Ask the user for one type of business and up to 20 cities. Then do step 1, looking is free.
 
 ## 1. Pull the businesses, city by city
-`find_google_maps_categories` (`roofing_contractor`), then `search_google_maps` with `country: US`, `city` and `website: true`. After a yes, `save_google_maps_leads`. Make one list per city, because the search in step 2 needs the city.
+`find_google_maps_categories` (`roofing_contractor`), then `search_google_maps` with `country: US`, `city` and `website: true`. After a yes, `save_google_maps_leads`. Make one list per city, because the search in step 2 needs the city. The search takes a city, not a state: "Dallas" also brings back Dallas, Georgia. Drop every row whose address is in another state.
 
 ## 2. Look up the place of each one
 On each list, `add_lead_list_column` with enrichment `maps_rank` and settings:

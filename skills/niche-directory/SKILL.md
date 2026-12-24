@@ -11,7 +11,7 @@ Every business in your market gets a page. Asking "is this price right?" is a mu
 Ask the user two things: who they sell to, and what they sell them. Then pick one state or 5 cities to start with. Do step 1 right away, looking is free.
 
 ## 1. Pull the businesses
-`find_google_maps_categories` (`wedding_venue`), then `search_google_maps` with `country`, `city` and `website: true`. It returns how many there are, the first 10 and the price. Big hotels and casinos show up too, so drop what doesn't fit. After a yes, `save_google_maps_leads`.
+`find_google_maps_categories` (`wedding_venue`), then `search_google_maps` with `country`, `city` and `website: true`. It returns how many there are, the first 10 and the price. Big hotels and casinos show up too, so drop what doesn't fit. The search takes a city, not a state: "Dallas" also brings back Dallas, Georgia. Drop every row whose address is in another state. After a yes, `save_google_maps_leads`.
 
 ## 2. Read every website
 On the list, `add_lead_list_column` with enrichment `research_agent`, one column for each thing people compare. For venues:
