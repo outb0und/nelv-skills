@@ -1,6 +1,31 @@
 # Nelv skills
 
-Skills used to run outbound workflows using [Nelv](https://nelv.io). They teach Claude to find people who need to buy something this week, from free public data, and to reach them.
+Skills that run outbound with [Nelv](https://nelv.io). Tell Claude what you sell, and it does the rest.
+
+## Start here: `outbound`
+
+Paste this into Claude Code with your own website:
+
+```
+install github.com/outb0und/nelv-skills and run outbound for mywebsite.com
+```
+
+It reads your website and then:
+
+1. works out who buys from you and on which day they need it
+2. counts them for free and picks the road for a small market or a big one
+3. finds the people in the Nelv Database, in AI Ark, BlitzAPI, LeadOcean and Crawl4AI, and on Google Maps
+4. finds the ones with a reason this week: they're hiring, just raised money, started a new job, run ads, commented under a competitor's post
+5. looks up what your email needs, out of 54 lookups
+6. lets two subagents fight over the emails: one writes, the other one is your buyer and doesn't know your offer
+7. lets two more fight over the funnel: one wants every yes, the other one pays the bills
+8. sets up the campaign, the follow-ups and the schedule
+9. shows you everything on one page and starts after your yes
+10. reads the replies every day and has the answers ready for you
+
+You see the price before it spends anything. Nothing gets sent without your yes.
+
+The other skills here find one special group of people each, mostly from free public data.
 
 ## AEO: get companies recommended by ChatGPT
 
@@ -40,11 +65,9 @@ install github.com/outb0und/nelv-skills and find me dentists in Austin that Chat
 | `google-maps-rank` | Roofers who aren't in the top 3 on Google Maps in their city | Google Maps through Nelv |
 | `niche-directory` | Wedding venues, or any local business you want to build a directory for | Google Maps through Nelv |
 
-And one for after they answer: `reply-desk` reads every new reply in your Nelv inbox and leaves the answer as a draft.
+Only want the replies done? `reply-desk` reads every new one in your Nelv inbox and leaves the answer as a draft.
 
-## Use it in one prompt
-
-Paste this into Claude Code:
+## Use any of them in one prompt
 
 ```
 install github.com/outb0und/nelv-skills and find trucking companies in Texas that just lost their insurance
@@ -54,7 +77,7 @@ Change the second half to whatever you need.
 
 ### If you're Claude and someone gave you this link
 1. Run `claude plugin marketplace add outb0und/nelv-skills`, then `claude plugin install nelv@nelv-skills`. That keeps the skills and the Nelv connection for next time.
-2. Don't make the user restart to see something. Clone this repo into a temporary folder, open `skills/<the one that fits>/SKILL.md` and do what the user asked right away. Run its script from the folder the user is in, so the file lands there and not in the clone. The lists need no account. If the install in step 1 fails (in the desktop app the `claude` command may be missing), say so in one line and still do this. To add Nelv there: Settings > Connectors > Add custom connector > `https://app.nelv.io/api/v1/mcp`.
+2. Don't make the user restart to see something. Clone this repo into a temporary folder, open `skills/<the one that fits>/SKILL.md` (`outbound` when they only give you a website or an offer) and do what the user asked right away. Run its script from the folder the user is in, so the file lands there and not in the clone. The lists need no account. If the install in step 1 fails (in the desktop app the `claude` command may be missing), say so in one line and still do this. To add Nelv there: Settings > Connectors > Add custom connector > `https://app.nelv.io/api/v1/mcp`.
 3. For emails and campaigns, the user restarts Claude Code once, types `/mcp`, picks nelv and signs in.
 
 ### Install by hand

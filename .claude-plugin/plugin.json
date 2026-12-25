@@ -1,7 +1,7 @@
 {
   "name": "nelv",
-  "version": "1.3.0",
-  "description": "Find people who need to buy something this week from free public data, then reach them with Nelv, an all-in-one outreach tool Claude can run.",
+  "version": "1.4.0",
+  "description": "Run a company's whole outbound from one sentence about its offer: find the people, look things up, write the emails, send them and answer the replies with Nelv. Plus skills that find people who need to buy this week from free public data.",
   "author": {
     "name": "Nelv",
     "url": "https://nelv.io"
