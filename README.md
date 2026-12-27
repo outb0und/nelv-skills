@@ -67,6 +67,18 @@ install github.com/outb0und/nelv-skills and find me dentists in Austin that Chat
 
 Only want the replies done? `reply-desk` reads every new one in your Nelv inbox and leaves the answer as a draft.
 
+## Check an outbound decision with your own files
+
+These five skills run on local CSV exports with Python 3. They work without API keys. Each skill describes the input columns and gives the command to run from its folder.
+
+| Skill | Question |
+|---|---|
+| [market-changes](skills/market-changes/SKILL.md) | Which companies just became eligible and which disappeared from the latest file? |
+| [job-signal-audit](skills/job-signal-audit/SKILL.md) | How much of a hiring signal comes from a single employer? |
+| [compare-campaign-mix](skills/compare-campaign-mix/SKILL.md) | Would the two campaigns still rank the same if they had the same mix of accounts? |
+| [agent-receipts](skills/agent-receipts/SKILL.md) | Which paid actions lack a receipt or a recorded use? |
+| [reply-obligations](skills/reply-obligations/SKILL.md) | Which buyer questions are still open after the latest answer? |
+
 ## Use any of them in one prompt
 
 ```
