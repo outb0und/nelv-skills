@@ -1,5 +1,6 @@
 """Client for Rakazo's public bot API. Models, one research turn, or task reconciliation."""
 import argparse
+from contextlib import closing
 import datetime
 import http.client
 import json
@@ -78,7 +79,11 @@ def research(args):
         return dict(preview=True,bot=bot,origin=endpoint().geturl(),message=prompt)
     if not any(m['id']==bot for m in models()):
         raise ValueError('selected bot is unavailable')
-    db=memory.connect()
+    with closing(memory.connect()) as db:
+        return run_turn(db, args, bot, prompt)
+
+
+def run_turn(db, args, bot, prompt):
     version=memory.required(vars(args),'version')
     # Identical requests share an atomic reservation. Repeated prompts never post twice.
     import hashlib

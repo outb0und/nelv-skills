@@ -1,4 +1,5 @@
 """Outbound memory. One local SQLite file per workspace, one JSON request on stdin."""
+from contextlib import closing
 import datetime as dt
 import json
 import os
@@ -247,6 +248,7 @@ def run(db,r):
 
 if __name__=='__main__':
     try:
-        print(encode(run(connect(),json.load(sys.stdin))))
+        with closing(connect()) as db:
+            print(encode(run(db,json.load(sys.stdin))))
     except (ValueError,TypeError,KeyError,AttributeError,OSError,sqlite3.Error) as e:
         sys.exit(f'No change. Check the workspace, file and input. {e}')
