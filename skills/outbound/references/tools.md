@@ -1,6 +1,6 @@
 # Which Nelv tool for which job
 
-The names below end the tool names you see (`mcp__..._count_leads`). Free means no credits and no leads from the plan. Checked Dec 25, 2026.
+The names below end the tool names you see (`mcp__..._count_leads`). Free means no credits and no leads from the plan. These are examples. Inspect the active schemas, billing units and access before using them.
 
 | Job | Tools | Cost |
 |---|---|---|
@@ -27,6 +27,14 @@ The names below end the tool names you see (`mcp__..._count_leads`). Free means 
 | Replies | `list_replies`, `get_reply_thread`, `save_reply_draft`, `send_reply`, `set_reply_status` | sending needs a yes |
 | Numbers | `get_campaign_stats`, `get_campaign_step_stats`, `get_campaign_ab_results` | free |
 
+## Native operations and shared memory
+
+- Filter-based list building skips people already exported in the workspace. A campaign import can also skip existing members. Different employees can still have the same buyer, and two sessions can purchase the same company research. Use [the shared ledger](shared-memory.md) for that coordination. Never assume a contact missing from a new export is absent from previous lists.
+- Keep valid and catch_all tiers separate. Deliverable can include both. Validate the selected tiers in the actual preview. A catch-all is not proof of an individual mailbox. A no-email row can still have a usable profile.
+- Use list_enrichments, list_lead_list_columns and get_lead_list_rows before buying equivalent facts. Check data age and its actual source. If custom enrichments are available, test_custom_enrichment on a few examples and inspect each trace. Save or publish only with the appropriate scope and approval. Use the resulting version in a list column. Estimate again before running. For missing auto-run controls, use the authorized native list editor. Never infer that adding a column started it.
+- Read channel on every thread. For a LinkedIn reply return to the native conversation. Check the [channel guide](linkedin.md) for LinkedIn, coordinated flows and sender choices.
+- Rakazo is a separate optional research connection. Use [the bot client](rakazo.md). Native Nelv billing and bot costs are separate.
+
 ## What goes wrong, and what to do
 - **"The database couldn't run this search."** One value isn't on the list. Sizes are exactly `< 5`, `5 - 19`, `20 - 99`, `100 - 249` and so on, `20 - 49` doesn't exist. Not every country is there. Compare each value with `get_lead_filter_options`.
 - **`count_leads` shows 1,643 people and 93 emails.** Both are right. A list from filters can only deliver the ones with an email on file. For the others take name and LinkedIn from `browse_leads` and run `find_work_emails`.
@@ -34,7 +42,7 @@ The names below end the tool names you see (`mcp__..._count_leads`). Free means 
 - **The keyword brings in strangers.** It matches the person's profile, so the boss of a finance firm shows up under palm oil. Read the list before you pay for emails.
 - **The price looks huge.** "At most 730 credits" for 3 companies, usually 24. Not every tool tells you the usual price. The most is every database asked for every person. A job is refused when `max_credits` is under that number. So send small batches, look at `get_enrichment_job` for what they really cost, and stop at the user's limit.
 - **`find_people_at_companies` finds nobody at small local companies.** Add the column `find_people` to a list of your own rows and put `website` into its providers: it reads who runs the place from their own site.
-- **Something timed out.** Call again with the same `request_id` where the tool has one. Without it you may get it twice.
+- **Something timed out.** Reconcile the job first. Only retry identical inputs with the original request_id where the tool supports it. Otherwise hold.
 - **All mailboxes on one campaign.** `create_campaign` without `sender_emails` or `sender_domains` attaches every one. `set_sender_accounts` puts it right.
 - **Leads in an active campaign get emails right away.** Add people to a draft or a paused one while you're still working on the text.
 - **Sending is slow.** Emails a day = mailboxes x their daily limit, and follow-ups count too. `plan.py` tells you the date.

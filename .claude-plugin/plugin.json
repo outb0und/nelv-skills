@@ -1,7 +1,7 @@
 {
   "name": "nelv",
-  "version": "1.4.0",
-  "description": "Run a company's whole outbound from one sentence about its offer: find the people, look things up, write the emails, send them and answer the replies with Nelv. Plus skills that find people who need to buy this week from free public data.",
+  "version": "1.5.0",
+  "description": "Run outbound with Nelv across email and LinkedIn. Coordinate parallel research with SQLite, optional Rakazo research, qualified signals and reviewed campaigns.",
   "author": {
     "name": "Nelv",
     "url": "https://nelv.io"

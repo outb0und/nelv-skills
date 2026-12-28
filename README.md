@@ -1,29 +1,21 @@
 # Nelv skills
 
-Skills that run outbound with [Nelv](https://nelv.io). Tell Claude what you sell, and it does the rest.
+Use the [outbound skill](skills/outbound) with Codex or Claude. Start with one offer. The skill can research buyers, find recent buying signals, prepare campaigns in Nelv and reconcile replies.
 
-## Start here: `outbound`
+## Start here
 
-Paste this into Claude Code with your own website:
+Install the complete [outbound folder](skills/outbound) including the Python helpers and references. Connect your Nelv workspace using the plugin or the Nelv MCP server at https://app.nelv.io/api/v1/mcp. For ordinary use, give the agent this request.
 
-```
-install github.com/outb0und/nelv-skills and run outbound for mywebsite.com
-```
+> Use outbound for mywebsite.com. Find the people who can buy and the ones with a reason to buy this week. Start with the market, five examples, likely coverage and costs. Wait before spending or launching.
 
-It reads your website and then:
+For parallel research use the [two-agent prompt](skills/outbound/references/two-agents.md).
 
-1. works out who buys from you and on which day they need it
-2. counts them for free and picks the road for a small market or a big one
-3. finds the people in the Nelv Database, in AI Ark, BlitzAPI, LeadOcean and Crawl4AI, and on Google Maps
-4. finds the ones with a reason this week: they're hiring, just raised money, started a new job, run ads, commented under a competitor's post
-5. looks up what your email needs, out of 54 lookups
-6. lets two subagents fight over the emails: one writes, the other one is your buyer and doesn't know your offer
-7. lets two more fight over the funnel: one wants every yes, the other one pays the bills
-8. sets up the campaign, the follow-ups and the schedule
-9. shows you everything on one page and starts after your yes
-10. reads the replies every day and has the answers ready for you
+- [Shared SQLite history](skills/outbound/references/shared-memory.md) coordinates research, paid lookups, account ownership and outcomes. Each source reports what it added after overlap.
+- [Rakazo](skills/outbound/references/rakazo.md) can research primary sources through an existing authorized bot. It is optional and has separate account requirements.
+- [LinkedIn and multichannel](skills/outbound/references/linkedin.md) use the available Nelv campaign controls. If the connection cannot edit that channel, the skill prepares a local handoff and reports what still needs the native editor.
+- [Signals](skills/outbound/references/signals.md) cover one-time and recurring searches, visitor qualification and staging new matches. [Copy and funnel reviews](skills/outbound/references/debates.md) test the offer before launch.
 
-You see the price before it spends anything. Nothing gets sent without your yes.
+The skill uses Python 3.9+ with SQLite. No paid operation, monitor or send is authorized by installation. Local history only covers events the agent records. Verify actual delivery and restrictions in Nelv.
 
 The other skills here find one special group of people each, mostly from free public data.
 
