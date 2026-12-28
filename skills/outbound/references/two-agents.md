@@ -2,7 +2,7 @@
 
 Install the complete outbound skill folder from https://github.com/outb0und/nelv-skills/tree/main/skills/outbound if needed. Use it for [website and offer]. Our market is [market]. Our channel is [email, LinkedIn or multichannel]. Start with a review of [number] exceptional fits. Read my site, actual customer results, historical campaigns and replies. Tell me what you can prove, what you infer and what would disqualify an otherwise perfect account.
 
-Have both researchers use the same SQLite database via scripts/memory.py. Initialize it once outside the repo. Seed it from existing CRM and Nelv history. Give the agents the same absolute path, workspace and offer. If a bot runs elsewhere, bring its findings into this database through the coordinator.
+Use references/operations.md for setup. Sync approved campaign history first. Preview a capped research manifest, then use scripts/research.py only after approval. Verify the shortlist and record ownership reviews before routing. Have both researchers use the same SQLite database via scripts/memory.py. Initialize it once outside the repo. Seed it from existing CRM and Nelv history. Give the agents the same absolute path, workspace and offer. If a bot runs elsewhere, bring its findings into this database through the coordinator.
 
 Give one agent the job of finding companies that can buy even when there is no public buying signal. Use Rakazo if connected and authorized. Search niche sources in local languages. For each company show the line that proves who controls the problem, when it was true, the source URL and what we could send them that would already be useful.
 

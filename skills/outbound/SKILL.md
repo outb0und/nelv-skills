@@ -9,11 +9,15 @@ Start with the user's requested outcome. Research, drafting, importing, monitori
 
 Check which Nelv connection and tools are present. For MCP use the user's authorized workspace at https://app.nelv.io/api/v1/mcp or the installed Nelv plugin. Some clients expose a smaller subset. Check the schemas you have before claiming a feature is connected. Without access, prepare research, copy, routing and a plan locally. Report what remains unverified. Keep private data outside source control.
 
+## Start or resume
+
+For installation, T3 Code, Rakazo research, recurring reads or measured source ranking, follow the [operator guide](references/operations.md). Keep a private environment per offer with the same workspace database. Run `scripts/setup.py` once. Use `scripts/sync.py` for authorized Nelv API history and check pending actions before selecting anyone. With MCP alone, read available records and record evidence through the shared memory client. Report missing coverage. Never infer that a healthy local database means the native queue has stopped.
+
 ## Route the work
 
 - For multiple sessions, repeated runs, paid research or coordinated campaigns, open [shared memory](references/shared-memory.md) first. Use scripts/memory.py. One coordinator owns paid work and enrollment. Agents collect evidence independently. The [copyable user prompt](references/two-agents.md) combines both assignments.
 - Separate buyer fit from timing. The fit researcher maps the market through primary records and disqualifying evidence. The timing researcher uses Nelv signals. Merge on the actual buying unit. Keep all evidence and one active plan per buying unit and offer by default. Deduplicate people across accounts as well. If the host has no parallel agents, perform both passes sequentially.
-- If the user wants Rakazo, open [bot setup and research](references/rakazo.md). Preview the brief locally before using scripts/rakazo.py. A hosted bot returns evidence to the coordinator. Keep sending and Nelv access out of its research role.
+- If the user wants Rakazo, open [bot setup and research](references/rakazo.md). Use scripts/research.py for capped, resumable source discovery and verification. Use scripts/rakazo.py for an isolated unverified turn or task inspection. Preview first. A hosted bot returns evidence to the coordinator. Keep sending and Nelv access out of its research role.
 - For LinkedIn or multichannel use [channel routing and the Nelv editor](references/linkedin.md) and scripts/channels.py. Check access and draft-only mode first. A qualified LinkedIn profile can progress without an email. Skip email-only planning, mailbox steps and checks when there is no email leg. Keep all channels in the same decision history.
 - Read [tool mapping](references/tools.md) for estimates, list operations and recovery. Use the actual tool response for availability, costs, recipient tiers and limits. Keep one private run directory per workspace and offer. Paths below are relative to that directory. Run Python scripts by their absolute paths inside this skill.
 
@@ -97,7 +101,7 @@ What survives looks like this:
 
 For a copy test, estimate how many eligible accounts it takes to detect a useful improvement. Avoid calling a winner on tiny samples.
 
-For email run `python3 check_emails.py outbound/emails.json outbound/leads.json`. It has to say OK.
+For email run `python3 -B "$SKILL/check_emails.py" outbound/emails.json outbound/leads.json`. Resolve failures before proceeding. Use `--mode broad` only for an intentionally shared campaign. A passing render still needs the buyer review and a source check. Do not invent variation to pass the checker.
 
 ## 6. Two subagents fight over the funnel
 Debate 2: a Closer wants the most yeses. A Bookkeeper wants money left at the end. They settle what the first email asks for, what somebody gets in the first 24 hours after a yes, the price, and which step loses the most people. You decide, update the projection using plan.py for email only and write `outbound/plan.md`. No email is final before the Buyer has read it with the ask you settled on here.
@@ -142,7 +146,7 @@ Use the approved scheduler or native Nelv monitor. A chat session alone cannot e
 3. **New people**, if a signal runs every day.
 4. **`state.md`**: what's live, what you sent, who to write back when, what you learned, the next step.
 
-Weekly, compare held qualified meetings by source, signal, eligibility rule and offer as described in shared memory. Log the next test. Report errors even if nothing new arrived.
+Weekly, run the learn operation in memory.py and compare held qualified meetings by source, signal, eligibility rule and offer as described in shared memory. Log the next test. Report errors even if nothing new arrived.
 
 **When it doesn't work, fix the step that's broken:**
 

@@ -21,6 +21,12 @@ Keep campaign IDs, source links, dates, selection reasons, external job IDs and 
 2. Agree on a stable buying unit. Resolve domain aliases, brands and subsidiaries against the CRM or a reviewed mapping. Use the same ID across both channels and all sources. Different operators can share a domain. A new job at a different company does not erase the person's opt-out.
 3. Send **one JSON object on stdin per call** as above. Treat a database error, lock timeout or missing result as a stop. A successful process exit does not imply ownership. Inspect the JSON.
 
+## Resolve before buying or routing
+
+Send `{"op":"resolve","account":"crm-a","website":"https://www.farm.example/","person":"crm-p","email":"a@farm.example","linkedin":"https://www.linkedin.com/in/example"}` to connect known identifiers. A later source can use the same domain or ID. Use `aliases` for confirmed equivalent account keys. For separate purchases at a shared domain pass the same stable `unit` each time and a distinct account ID for each subsidiary. Omit customer names and raw addresses from event payloads when stable IDs suffice. Never group by a display name alone.
+
+An opt-out must include the resolved person when known. A known email, profile or person ID can then block an approach at another company. A domain or alias conflict needs investigation. Do not override a hold to get a route. Sync and reviewed candidate operations are in [the operator guide](operations.md). Supply the actual `person`, profile and email on plan checks where available. Pass `signal` and `signal_event` together for timing-based rows.
+
 ## What to write
 
 Each line below is a separate example input. Replace illustrative values. Use one stable ID per source observation, send, reply or other event. Replaying an identical event is safe. For a correction append a new event referencing the old one.

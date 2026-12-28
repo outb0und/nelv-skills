@@ -4,6 +4,8 @@ Use the workspace's actual campaign controls. A workspace can have LinkedIn in t
 
 ## Preflight
 
+With the workspace environment loaded, the preview checks synchronized exclusions, account reviews and reservations. An unconfigured run reports history_unchecked. Recheck before any native enrollment. To simulate timing, include an optional steps array such as `[{"action":"invite","delay_days":0},{"action":"message","delay_days":1},{"action":"email","delay_days":3}]`. For each scenario supply connected, pending, accepted_day, reply_day or inmail_allowed on the row as applicable. A reply on day 2 should remove day 4 from the preview. This is a relative-day simulation. Compare it with the editor's actual time zone, limits and skip rules.
+
 Check the workspace, access, draft-only flag, connected profiles, sender identity, local hours, allowed actions, daily capacity and any account needing attention. Use actual limits for the sender. Confirm the user's desired channel. An email-only campaign has no LinkedIn steps. A LinkedIn-only campaign can use a profile without a mailbox or a work email. A multichannel campaign uses one coordinated audience and both sets of senders.
 
 Build a local preview with `python3 -B "$SKILL/scripts/channels.py" < audience.json`. Order people by priority within each buying unit. Include only authorized channels in available, including any permitted single-channel fallbacks. For a strict mixed campaign include only multichannel. Use real stable IDs. Set eligible true only after fit, ownership, previous outreach, open conversation and suppression checks. Keep uncertain identities on hold. Example input uses fictional records.

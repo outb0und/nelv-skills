@@ -10,12 +10,13 @@ Install the complete [outbound folder](skills/outbound) including the Python hel
 
 For parallel research use the [two-agent prompt](skills/outbound/references/two-agents.md).
 
+- [Set up the workflow](skills/outbound/references/operations.md) for T3 Code, optional Rakazo research, read-only Nelv sync, candidate verification and outcome-based source ranking.
 - [Shared SQLite history](skills/outbound/references/shared-memory.md) coordinates research, paid lookups, account ownership and outcomes. Each source reports what it added after overlap.
 - [Rakazo](skills/outbound/references/rakazo.md) can research primary sources through an existing authorized bot. It is optional and has separate account requirements.
 - [LinkedIn and multichannel](skills/outbound/references/linkedin.md) use the available Nelv campaign controls. If the connection cannot edit that channel, the skill prepares a local handoff and reports what still needs the native editor.
 - [Signals](skills/outbound/references/signals.md) cover one-time and recurring searches, visitor qualification and staging new matches. [Copy and funnel reviews](skills/outbound/references/debates.md) test the offer before launch.
 
-The skill uses Python 3.9+ with SQLite. No paid operation, monitor or send is authorized by installation. Local history only covers events the agent records. Verify actual delivery and restrictions in Nelv.
+The skill uses Python 3.9+ with SQLite. No paid operation, monitor or send is authorized by installation. Local history covers synchronized records and events you supply. A local hold needs reconciliation in the sending system. Verify actual delivery and restrictions in Nelv.
 
 The other skills here find one special group of people each, mostly from free public data.
 
