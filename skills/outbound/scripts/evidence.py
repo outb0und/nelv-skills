@@ -3,10 +3,12 @@
 import datetime as dt
 import http.client
 import ipaddress
+import os
 import re
 import socket
 import ssl
 import subprocess
+import sys
 import unicodedata
 from html.parser import HTMLParser
 from urllib.parse import urlsplit, urlunsplit
@@ -14,6 +16,21 @@ from urllib.parse import urlsplit, urlunsplit
 import identity
 
 LIMIT = 8_000_000
+
+
+def trust_context():
+    ctx = ssl.create_default_context()
+    # Framework Python on macOS may ship without a CA file. Keep any explicit operator policy.
+    if (
+        sys.platform == "darwin"
+        and not ctx.cert_store_stats()["x509_ca"]
+        and not os.getenv("SSL_CERT_FILE")
+        and not os.getenv("SSL_CERT_DIR")
+        and not ssl.get_default_verify_paths().capath
+        and os.path.isfile("/etc/ssl/cert.pem")
+    ):
+        ctx.load_verify_locations(cafile="/etc/ssl/cert.pem")
+    return ctx
 
 
 def canonical(s):
@@ -66,7 +83,7 @@ def fetch(url, hosts):
     host = p.hostname
     ips = addresses(host)
     # Pin the validated address and still verify the certificate against the host.
-    conn = http.client.HTTPSConnection(host, timeout=12, context=ssl.create_default_context())
+    conn = http.client.HTTPSConnection(host, timeout=12, context=trust_context())
     conn._create_connection = lambda addr, *args, **kw: socket.create_connection(
         (ips[0], 443), timeout=12
     )

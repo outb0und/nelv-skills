@@ -196,6 +196,45 @@ class Pipeline(unittest.TestCase):
             self.call("plan", account="other", person="person-from-before")["acquired"]
         )
 
+    def test_reverify_completed_result_without_a_second_turn(self):
+        def offline(*args):
+            raise OSError("certificate chain unavailable")
+
+        result = research.step(
+            self.db, self.plan, execute=True, request=lambda *args: self.task(), loader=offline
+        )
+        self.assertEqual(result["metrics"]["rows"], 0)
+        reads = []
+
+        def fetch(path):
+            reads.append(path)
+            return self.task()
+
+        with self.assertRaises(ValueError):
+            self.take(fetch, execute=True, reverify="wrong")
+        fixed = self.take(fetch, execute=True, reverify="t1")
+        self.assertEqual(fixed["metrics"]["new_qualified"], 1)
+        self.assertEqual(len(fixed["prior_failures"]), 1)
+        with self.assertRaises(ValueError):
+            self.take(fetch, execute=True, reverify="t1")
+        self.assertEqual(reads, ["tasks/t1"])
+        self.assertEqual(len(self.call("report")["batches"]), 1)
+        self.assertEqual(len(self.call("shortlist")), 1)
+
+    def test_no_trust_override(self):
+        import ssl
+
+        with (
+            patch.dict(os.environ, SSL_CERT_FILE="/custom/certs.pem"),
+            patch.object(ssl, "create_default_context") as default,
+        ):
+            default.return_value.cert_store_stats.return_value = {"x509_ca": 0}
+            ctx = evidence.trust_context()
+            ctx.load_verify_locations.assert_not_called()
+        context = evidence.trust_context()
+        self.assertEqual(context.verify_mode, ssl.CERT_REQUIRED)
+        self.assertTrue(context.check_hostname)
+
     def test_from_task_to_payment(self):
         def task(path, *args):
             if path == "tasks":

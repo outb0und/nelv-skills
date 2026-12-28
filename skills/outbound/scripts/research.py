@@ -115,14 +115,16 @@ def evaluate(rows, p, source, loader=evidence.fetch):
     return accepted, errors
 
 
-def step(db, p, execute=False, attach=None, request=rakazo.request, loader=evidence.fetch):
+def step(
+    db, p, execute=False, attach=None, request=rakazo.request, loader=evidence.fetch, reverify=None
+):
     from locking import single_writer
 
     with single_writer(db, "research"):
-        return advance(db, p, execute, attach, request, loader)
+        return advance(db, p, execute, attach, request, loader, reverify)
 
 
-def advance(db, p, execute, attach, request, loader):
+def advance(db, p, execute, attach, request, loader, reverify):
     validate(p)
     offer = os.environ["NELV_OFFER_ID"]
     run = p["run"]
@@ -147,6 +149,19 @@ def advance(db, p, execute, attach, request, loader):
         if any(r["manifest"] != fingerprint for r in log):
             raise ValueError("manifest changed, use a new reviewed run ID")
         pending = log[-1] if log and log[-1]["status"] != "done" else None
+        if reverify is not None:
+            if not execute or attach or not reverify:
+                raise ValueError(
+                    "reverification needs --execute and the original ID, without --attach"
+                )
+            pending = next(
+                (x for x in log if x["task"] == reverify and x["status"] == "done"), None
+            )
+            if not pending:
+                raise ValueError("unknown or unfinished task")
+            previous = json.loads(pending["result"])
+            if previous["metrics"]["rows"] != 0 or not previous.get("rejected"):
+                raise ValueError("only a fully rejected batch can be rechecked")
         task = None
         if pending:
             seq = pending["seq"]
@@ -211,6 +226,8 @@ def advance(db, p, execute, attach, request, loader):
         if attach:
             update("working", task)
     status = v["status"]
+    if reverify and status != "completed":
+        raise ValueError("task no longer complete")
     if status in ("working", "needs_input", "failed", "cancelled"):
         return update(status, task)
     if status != "completed":
@@ -219,6 +236,8 @@ def advance(db, p, execute, attach, request, loader):
         candidates = rakazo.candidates(v["output"])
         rows, errors = evaluate(candidates, p, source, loader)
     except (ValueError, TypeError, KeyError, AttributeError):
+        if reverify:
+            raise ValueError("cannot read completed output")
         return update(
             "review", task, dict(action="inspect invalid bot output, no evidence was imported")
         )
@@ -227,12 +246,13 @@ def advance(db, p, execute, attach, request, loader):
         current = db.execute(
             "SELECT * FROM investigations WHERE offer=? AND run=? AND seq=?", (offer, run, seq)
         ).fetchone()
-        if current["status"] == "done":
+        if current["status"] == "done" and not reverify:
             return json.loads(current["result"])
         metrics = memory.source_batch(
             db,
             offer,
             dict(op="source", batch="rakazo:" + task, source=source["name"], rows=rows, credits=0),
+            reverify=bool(reverify),
         )
         result = update(
             "done",
@@ -240,6 +260,7 @@ def advance(db, p, execute, attach, request, loader):
             dict(
                 metrics=metrics,
                 rejected=errors,
+                prior_failures=previous["rejected"] if reverify else [],
                 review=[dict(account=r["account"], fit=r["fit"], url=r["url"]) for r in rows],
             ),
         )
@@ -257,6 +278,10 @@ def main():
         "--execute", action="store_true", help="Approved bot runs and public source retrieval"
     )
     parser.add_argument("--attach", help="Confirmed original task after an uncertain launch")
+    parser.add_argument(
+        "--reverify",
+        help="Recheck a completed task with no accepted rows. Never starts another bot turn.",
+    )
     parser.add_argument("--wait-seconds", type=int, default=0)
     args = parser.parse_args()
     with open(args.manifest, encoding="utf8") as f:
@@ -264,9 +289,11 @@ def main():
     deadline = time.monotonic() + args.wait_seconds
     with closing(memory.connect()) as db:
         while True:
-            result = step(db, p, args.execute, args.attach)
+            result = step(db, p, args.execute, args.attach, reverify=args.reverify)
             args.attach = None
             print(memory.encode(result), flush=True)
+            if args.reverify is not None:
+                break
             if result.get("status") == "done":
                 continue
             if result.get("status") not in ("working", "waiting") or not args.execute:

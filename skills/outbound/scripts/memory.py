@@ -101,10 +101,13 @@ def remember(db, offer, account, source):
     )
 
 
-def source_batch(db, offer, r):
+def source_batch(db, offer, r, *, reverify=False):
     batch, source = required(r, "batch"), required(r, "source")
     known = db.execute("SELECT * FROM batches WHERE offer=? AND batch=?", (offer, batch)).fetchone()
-    if known:
+    if reverify:
+        if not known or json.loads(known["payload"]) != dict(r, rows=[]):
+            raise ValueError("can only recheck an empty batch with matching metadata")
+    elif known:
         if known["payload"] != encode(r):
             raise ValueError("batch ID reused with different input")
         return dict(json.loads(known["metrics"]), replay=True)
@@ -164,10 +167,16 @@ def source_batch(db, offer, r):
         credits=costs,
         credits_per_new=costs / new_fit if costs is not None and new_fit else None,
     )
-    db.execute(
-        "INSERT INTO batches VALUES(?,?,?,?,?,?)",
-        (offer, batch, source, now(), encode(r), encode(result)),
-    )
+    if reverify:
+        db.execute(
+            "UPDATE batches SET payload=?,metrics=? WHERE offer=? AND batch=?",
+            (encode(r), encode(result), offer, batch),
+        )
+    else:
+        db.execute(
+            "INSERT INTO batches VALUES(?,?,?,?,?,?)",
+            (offer, batch, source, now(), encode(r), encode(result)),
+        )
     return result
 
 
