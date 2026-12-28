@@ -1,0 +1,13 @@
+# Instantly for email
+
+Use when the user chooses Instantly. Nelv can still do discovery and enrichment. No Nelv connection is required to prepare an Instantly preview. Do not also enroll the same people in Nelv. Keep LinkedIn on Nelv. If the user wants both providers on the same audience, hold until shared opt-outs, ownership, replies and cross-channel stops have been verified.
+
+Build this JSON in the private project, using actual reviewed copy. Day zero is the first email. Enter absolute days and the recipient's timezone and weekday indices supported by the [Instantly v2 campaign API](https://developer.instantly.ai/api-reference/campaign/create-campaign). Confirm the day mapping and rendered schedule in their editor. Use Instantly's variable names. Map each one to a populated lead column. Never import Nelv syntax blindly. The following fixture illustrates scheduling only.
+
+```json
+{"name":"Estate treatment review","timezone":"America/Bogota","days":[0,1,2,3,4],"from":"09:00","to":"16:00","emails":[{"day":0,"subject":"estate map","body":"Who manages the plots around the mill?"},{"day":1,"subject":"estate map","body":"I can separate estate land from grower plots. Would a map help?"},{"day":7,"subject":"estate map","body":"Should I check with the growers directly?"}]}
+```
+
+1. Preview locally with `python3 -B "$SKILL/scripts/instantly.py" < draft.json`. Check filled examples, timing and stop conditions. The adapter converts plain text to escaped HTML, sets waits of 1, 6 and 0 days on the respective steps, and disables tracking.
+2. Only when the user asked for a remote draft, verify their Instantly workspace, use INSTANTLY_API_KEY from the local environment, activate the shared workspace and supply the reviewed digest via --create-draft. This makes one POST to /api/v2/campaigns and expects draft status 0. Save the returned ID. The script never uploads people, assigns mailboxes or activates. Check the draft in Instantly. Unknown responses and open reservations require reconciliation in the original workspace. Do not resubmit.
+3. For approved enrollment, check existing conversations and blocklists in both providers, verify addresses and reserve each plan in shared memory. Use the user's authorized Instantly editor or official connection for the remaining import, sender selection and preview. Verify real field substitutions, schedule, account limits and stop-on-reply. Show the final recipients and obtain separate launch approval. If controls are missing, hand over the import file and steps. Keep the status clear. Nelv sync cannot observe Instantly replies by itself.

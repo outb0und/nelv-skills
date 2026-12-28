@@ -2,11 +2,19 @@
 
 Use the [outbound skill](skills/outbound) with Codex or Claude. Start with one offer. The skill can research buyers, find recent buying signals, prepare campaigns in Nelv and reconcile replies.
 
-## Start here
+## Start with your offer
 
-Install the complete [outbound folder](skills/outbound) including the Python helpers and references. Connect your Nelv workspace using the plugin or the Nelv MCP server at https://app.nelv.io/api/v1/mcp. For ordinary use, give the agent this request.
+Give Codex or Claude Code the [outbound folder](skills/outbound) and one sentence about what you sell. For example,
 
-> Use outbound for mywebsite.com. Find the people who can buy and the ones with a reason to buy this week. Start with the market, five examples, likely coverage and costs. Wait before spending or launching.
+> Install and use just https://github.com/outb0und/nelv-skills/tree/main/skills/outbound. We inspect commercial solar farms in Spain. Find the operators who buy inspections and the facilities with a deadline coming up. Prepare a preview. Ask only what changes the shortlist. Wait before spending or sending.
+
+To install just this skill with npm,
+
+```sh
+npx -y skills add outb0und/nelv-skills --skill outbound -a codex claude-code -g -y
+```
+
+[First run](skills/outbound/references/first-run.md) turns the brief into two researcher prompts with one shared SQLite workspace. Request T3 Code and self-hosted Rakazo for the full setup. Use an existing connection where available. Account sign-in and model access remain yours. Use Nelv for email and LinkedIn where connected, or ask for an [Instantly email draft](skills/outbound/references/instantly.md).
 
 For parallel research use the [two-agent prompt](skills/outbound/references/two-agents.md).
 

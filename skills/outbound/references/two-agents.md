@@ -1,6 +1,6 @@
 # Copy this into the coordinating session
 
-Install the complete outbound skill folder from https://github.com/outb0und/nelv-skills/tree/main/skills/outbound if needed. Use it for [website and offer]. Our market is [market]. Our channel is [email, LinkedIn or multichannel]. Start with a review of [number] exceptional fits. Read my site, actual customer results, historical campaigns and replies. Tell me what you can prove, what you infer and what would disqualify an otherwise perfect account.
+Use the outbound skill. Read the offer or website I sent you. Infer my market and buyer from what I gave you, preserve every exclusion, and ask only about missing facts that change who qualifies. Prepare five examples and an email preview unless I requested another channel or quantity. Follow references/first-run.md to generate both prompts and handle setup. Read my site, actual customer results, historical campaigns and replies. Tell me what you can prove, what you infer and what would disqualify an otherwise perfect account.
 
 Use references/operations.md for setup. Sync approved campaign history first. Preview a capped research manifest, then use scripts/research.py only after approval. Verify the shortlist and record ownership reviews before routing. Have both researchers use the same SQLite database via scripts/memory.py. Initialize it once outside the repo. Seed it from existing CRM and Nelv history. Give the agents the same absolute path, workspace and offer. If a bot runs elsewhere, bring its findings into this database through the coordinator.
 

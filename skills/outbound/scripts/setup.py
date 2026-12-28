@@ -52,12 +52,25 @@ def t3_info():
     ) + " MCP address available, reverse OAuth pairing unverified"
 
 
+def private_base(create=True):
+    home = Path.home().resolve()
+    base = home / ".nelv"
+    if sys.platform == "darwin" and any((p / ".git").exists() for p in (home, *home.parents)):
+        base = Path("/Users/Shared") / (".nelv-" + str(os.getuid()))
+        if create:
+            base.mkdir(mode=0o700, exist_ok=True)
+        if base.is_symlink() or (base.exists() and
+                (base.stat().st_uid != os.getuid() or base.stat().st_mode & 0o077)):
+            raise ValueError("Choose a private location outside Git with --root or --folder")
+    return base
+
+
 def configure(a):
     os.umask(0o077)
     for k in (a.workspace, a.offer):
         if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]{0,119}", k):
             raise ValueError("use stable workspace and offer slugs")
-    root = Path(a.root).expanduser().resolve()
+    root = (Path(a.root).expanduser() if a.root else private_base() / "outbound").resolve()
     if any((parent / ".git").exists() for parent in (root, *root.parents)):
         raise ValueError("keep the run directory outside source control")
     root.mkdir(exist_ok=True, mode=0o700, parents=True)
@@ -129,7 +142,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--workspace", required=True)
     parser.add_argument("--offer", required=True)
-    parser.add_argument("--root", default="~/.nelv/outbound")
+    parser.add_argument("--root", help="Private directory outside source control")
     parser.add_argument("--rakazo", help="Trusted self-hosted origin without a path")
     parser.add_argument("--bot")
     parser.add_argument("--replace-env", action="store_true")

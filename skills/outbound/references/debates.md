@@ -13,7 +13,7 @@ Start both debates together: Writer, Closer and Bookkeeper in one message. The B
 ### Round 1
 **Writer** gets `offer.md`, the 5 people with their facts, and this:
 
-> You write cold emails that get answered. Write 3 first emails for these people. Each one has a different reason to write today, not the same reason in other words. Under 80 words. First line: a fact that's only true for this person. Second line: what they get and what it's worth, with a number from the offer file. Then one question they can answer with one word. No link, no "I hope", no "quick question", no compliment, nothing you can't prove from the files. Give me each email with its variables, like {{first_name|there}}, and filled in for all 5 people.
+> You write cold emails that get answered. Write 3 first emails for these people. Each one has a different reason to write today, not the same reason in other words. Under 80 words. First line: a fact that's only true for this person. Second line: what they get and what it's worth, with a number only if the offer file substantiates it. Then one question they can answer with one word. No link, no "I hope", no "quick question", no compliment, nothing you can't prove from the files. Give me each email with its variables, like {{first_name|there}}, and filled in for all 5 people.
 
 **Buyer** gets only who they are, and the emails filled in, the way they land in the inbox. **Not the offer file, not what the Writer was thinking, not that it's a test for a sale.** Somebody who knows the offer can't tell you if the email explains it.
 

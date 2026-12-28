@@ -1,6 +1,6 @@
 {
   "name": "nelv",
-  "version": "1.6.1",
+  "version": "1.7.0",
   "description": "Run outbound with Nelv across email and LinkedIn. Coordinate parallel research with SQLite, optional Rakazo research, qualified signals and reviewed campaigns.",
   "author": {
     "name": "Nelv",
